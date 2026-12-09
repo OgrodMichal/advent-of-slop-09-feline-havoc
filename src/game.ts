@@ -151,6 +151,9 @@ export class Game {
   private slowT = 0;
   private zapCd = 0;
   private cutCd = 0;
+  private pullUp = false;
+  private reeling = false;
+  private reelTold = false;
   private tether: THREE.Vector3 | null = null;
   private meowed = false;
   private finaleT = 0;
@@ -346,7 +349,9 @@ export class Game {
     this.state = 'playing';
     this.sfx.startMusic();
     this.hud.show(true);
-    this.hud.toast('Left is safe. Right is rich and trapped. Brown is the shortcut.', 'good');
+    this.hud.toast('Hold Space in the air beside a bough to climb on to it', 'good');
+    setTimeout(() => this.hud.toast('E swipes the baubles hanging below you', 'good'), 2600);
+    setTimeout(() => this.hud.toast('Left is safe. Right is rich and trapped. Brown is the shortcut.', 'good'), 5200);
   }
 
   private resize(): void {
@@ -623,7 +628,19 @@ export class Game {
         const f = -Math.min(34, (dist - slack) * 30) - along * 7;
         b.addForce({ x: d.x * f * m, y: d.y * f * m, z: d.z * f * m }, true);
       }
-    }
+      // Paw over paw up the line: hanging below the knot and steering up, it reels itself in.
+      this.reeling = this.pullUp && !cat.grounded && !cat.mantling && d.y < -0.6 && dist < 16;
+      if (this.reeling) {
+        // Straight up at a steady climb, drifting in under the knot as it goes.
+        const h = Math.hypot(d.x, d.z);
+        const drift = h > 0.3 ? Math.min(3, h * 2) / h : 0;
+        b.setLinvel({ x: -d.x * drift, y: 4.8, z: -d.z * drift }, true);
+        if (!this.reelTold) {
+          this.reelTold = true;
+          this.hud.toast('Up the yarn you go', 'good');
+        }
+      }
+    } else this.reeling = false;
 
     // Wings open by themselves in a long fall.
     if (
@@ -680,6 +697,7 @@ export class Game {
         this.tether = p.pos.clone();
         this.tetherKnot.position.copy(p.pos);
         this.tetherKnot.visible = this.tetherLine.visible = true;
+        this.hud.toast('Yarn line tied. Below it, hold up to pull yourself back up', 'good');
       }
       cat.stamina = cat.maxStamina;
       cat.exhausted = false;
@@ -697,6 +715,7 @@ export class Game {
     this.cutCd -= dt;
     const live = this.state === 'playing' || this.state === 'finale';
     const raw = this.input.read();
+    this.pullUp = live && raw.my > 0.3;
     const inp: CatInput = live ? raw : { mx: 0, my: 0, held: [false, false, false, false], jump: false, jumpHeld: false };
     const catnip = this.catnipT > 0;
     const sap = this.sapT > 0;

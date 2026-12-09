@@ -40,7 +40,7 @@ from each landing there are three ways to the next:
 - **Traps**: dry boughs that snap under you, icy boughs that slide you off, boughs with lights that zap when
   they blink red, and big red baubles that swing along the edge of the tree.
 - **Ways to survive a fall**: the second jump, any bough edge you pass,
-  garlands that catch you, a yarn line from the last landing that pulls you back up, angel wings that open by
+  garlands that catch you, a yarn line from the last ball of yarn: hang below it and hold up to pull yourself back up it, angel wings that open by
   themselves, and jack-in-the-box springs on the floor.
 - **Powerups**, more of them the higher you go: catnip (faster, higher jumps), fish (a longer strength bar for good),
   pine sap (sticky paws: no slipping, no snapping), wings and yarn.
