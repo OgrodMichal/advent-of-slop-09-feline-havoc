@@ -1,0 +1,623 @@
+:root {
+  --ink: #fff6e6;
+  --panel: rgb(24 12 20 / 0.72);
+  --gold: #ffd23f;
+  --red: #ff5d6c;
+  font-family: system-ui, 'Segoe UI', sans-serif;
+  color: var(--ink);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: radial-gradient(ellipse at 50% 75%, #5a2f2a 0%, #2a1524 45%, #0e0812 100%);
+}
+
+#app canvas {
+  position: fixed;
+  inset: 0;
+  display: block;
+  touch-action: none;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ------------------------------------------------------------------ hud */
+
+#hud {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 0.7);
+}
+
+#score-box {
+  position: absolute;
+  top: 12px;
+  left: 16px;
+}
+
+#score {
+  font-size: 2.4rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--gold);
+}
+
+#orn {
+  font-size: 0.85rem;
+  opacity: 0.9;
+  margin-top: 2px;
+}
+
+#combo {
+  font-weight: 800;
+  color: #ff9d3f;
+  min-height: 1.2em;
+}
+
+#timer {
+  position: absolute;
+  top: 44px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--panel);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+#timer.urgent {
+  background: #a0121f;
+  animation: pulse 0.6s infinite alternate;
+}
+
+@keyframes pulse {
+  to {
+    transform: translateX(-50%) scale(1.08);
+  }
+}
+
+#height {
+  position: absolute;
+  left: 22px;
+  top: 130px;
+  bottom: 130px;
+  width: 6px;
+  border-radius: 3px;
+  background: linear-gradient(to top, rgb(255 255 255 / 0.15), rgb(255 255 255 / 0.4));
+}
+
+#height > div {
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, 50%);
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+#height-star {
+  bottom: 100%;
+  color: var(--gold);
+  font-size: 1.5rem !important;
+}
+
+#height-yarn {
+  font-size: 0.8rem !important;
+  margin-left: 16px;
+}
+
+#toasts {
+  position: absolute;
+  top: 96px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: min(92vw, 520px);
+}
+
+.toast {
+  padding: 6px 14px;
+  border-radius: 10px;
+  background: var(--panel);
+  font-weight: 700;
+  text-align: center;
+  animation: toast 2.4s forwards;
+}
+
+.toast.good {
+  color: #b9f58b;
+}
+
+.toast.bad {
+  color: #ffb0a8;
+}
+
+@keyframes toast {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.95);
+  }
+  8%,
+  80% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+.popup {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-weight: 800;
+  font-size: 1.25rem;
+  color: #fff;
+  animation: popup 1s ease-out forwards;
+}
+
+.popup.combo {
+  color: var(--gold);
+  font-size: 1.6rem;
+}
+
+@keyframes popup {
+  to {
+    opacity: 0;
+    margin-top: -70px;
+  }
+}
+
+#bottom {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+#buffs {
+  min-height: 1.3em;
+  font-weight: 700;
+  font-size: 0.9rem;
+  white-space: pre;
+}
+
+#stamina {
+  width: 180px;
+  height: 12px;
+  border-radius: 6px;
+  background: rgb(0 0 0 / 0.55);
+  outline: 2px solid rgb(255 255 255 / 0.35);
+  overflow: hidden;
+}
+
+#stamina-fill {
+  width: 100%;
+  height: 100%;
+  transform-origin: left;
+  background: linear-gradient(90deg, #7be06a, #d8f56a);
+}
+
+#stamina.low #stamina-fill {
+  background: #ffb03f;
+}
+
+#stamina.exhausted {
+  outline-color: var(--red);
+}
+
+#stamina.exhausted #stamina-fill {
+  background: var(--red);
+}
+
+#paws {
+  display: grid;
+  grid-template-columns: repeat(2, 34px);
+  gap: 5px;
+}
+
+#paws span,
+kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 34px;
+  height: 30px;
+  padding: 0 6px;
+  border-radius: 7px;
+  border: 2px solid var(--paw, #cbbfb0);
+  background: rgb(0 0 0 / 0.5);
+  color: var(--paw, var(--ink));
+  font: 700 0.85rem system-ui, sans-serif;
+  text-shadow: none;
+}
+
+#paws span.on {
+  background: var(--paw);
+  color: #1a0e12;
+  transform: translateY(2px);
+}
+
+#mute {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  pointer-events: auto;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--panel);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+/* ---------------------------------------------------------------- touch */
+
+#touch {
+  display: none;
+}
+
+body.touch #touch {
+  position: fixed;
+  inset: auto 0 0 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 0 18px max(18px, env(safe-area-inset-bottom));
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+body.touch #paws,
+body.touch #mute {
+  display: none;
+}
+
+body.touch #bottom {
+  bottom: auto;
+  top: 150px;
+}
+
+#stick {
+  width: 124px;
+  height: 124px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.12);
+  border: 2px solid rgb(255 255 255 / 0.3);
+  display: grid;
+  place-items: center;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+#stick-knob {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.55);
+}
+
+#touch-right {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+#touch-paws {
+  display: grid;
+  grid-template-columns: repeat(2, 66px);
+  gap: 8px;
+}
+
+#touch button {
+  height: 54px;
+  border-radius: 12px;
+  border: 2px solid var(--paw, #fff);
+  background: rgb(0 0 0 / 0.45);
+  color: var(--paw, #fff);
+  font: 700 0.8rem system-ui, sans-serif;
+  touch-action: none;
+}
+
+#touch button:active {
+  background: var(--paw, #fff);
+  color: #1a0e12;
+}
+
+/* ------------------------------------------------------------- overlays */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 56px 16px 16px;
+  background: rgb(12 6 12 / 0.62);
+  backdrop-filter: blur(3px);
+  overflow-y: auto;
+}
+
+.card {
+  width: min(100%, 600px);
+  padding: 26px 28px;
+  border-radius: 18px;
+  background: #24121d;
+  border: 2px solid #5a2f3a;
+  box-shadow: 0 20px 60px rgb(0 0 0 / 0.6);
+}
+
+.card h1 {
+  margin: 0 0 8px;
+  font-size: clamp(1.8rem, 6vw, 2.8rem);
+  line-height: 1.05;
+  color: var(--gold);
+  text-wrap: balance;
+}
+
+.lead {
+  margin: 0 0 16px;
+  font-size: 1.05rem;
+  line-height: 1.45;
+}
+
+.card ul {
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  line-height: 1.4;
+  font-size: 0.93rem;
+}
+
+.keys kbd {
+  margin-right: 3px;
+  min-width: 28px;
+  height: 26px;
+}
+
+.tips li {
+  padding-left: 18px;
+  position: relative;
+  color: #e6d7c8;
+}
+
+.tips li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 0.55em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #c8434f;
+}
+
+.p0 {
+  --paw: #ff5d8f;
+}
+.p1 {
+  --paw: #4cc9f0;
+}
+.p2 {
+  --paw: #ffd23f;
+}
+.p3 {
+  --paw: #9ef01a;
+}
+.brown {
+  color: #d99a5b;
+}
+.green {
+  color: #9dff8a;
+}
+.ice {
+  color: #a9e4ff;
+}
+.red {
+  color: var(--red);
+}
+
+.card button {
+  margin-top: 6px;
+  padding: 12px 26px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--gold);
+  color: #2a1408;
+  font: 800 1.05rem system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.card button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.card button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+.error {
+  color: var(--red);
+  margin: 10px 0 0;
+  font-size: 0.9rem;
+}
+
+.error:empty {
+  display: none;
+}
+
+#outro-stats {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px 20px;
+  margin: 0 0 16px;
+}
+
+#outro-stats dd {
+  margin: 0;
+  font-weight: 800;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 560px) {
+  #score {
+    font-size: 1.8rem;
+  }
+  #score-box {
+    top: 48px;
+  }
+  #timer {
+    top: 52px;
+    left: auto;
+    right: 10px;
+    transform: none;
+    font-size: 0.85rem;
+  }
+  #timer.urgent {
+    animation: none;
+  }
+  #toasts {
+    top: 120px;
+  }
+  .card {
+    padding: 20px 18px;
+  }
+}
+
+#cut {
+  pointer-events: auto;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 2px solid #ffd23f;
+  background: rgb(0 0 0 / 0.55);
+  color: #fff2c2;
+  font: 700 0.85rem system-ui, sans-serif;
+  cursor: pointer;
+}
+
+#cut kbd {
+  min-width: 22px;
+  height: 20px;
+  margin-left: 4px;
+  font-size: 0.75rem;
+  border-color: #ffd23f;
+  color: #fff2c2;
+}
+
+body.touch #cut kbd {
+  display: none;
+}
+
+#snap-yarn {
+  pointer-events: auto;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 2px solid #ff8fc0;
+  background: rgb(0 0 0 / 0.55);
+  color: #ffd3e6;
+  font: 700 0.85rem system-ui, sans-serif;
+  cursor: pointer;
+}
+
+#snap-yarn kbd {
+  min-width: 22px;
+  height: 20px;
+  margin-left: 4px;
+  font-size: 0.75rem;
+  border-color: #ff8fc0;
+  color: #ffd3e6;
+}
+
+body.touch #snap-yarn kbd {
+  display: none;
+}
+
+/* The tree is on fire: the clock runs double and goes orange. */
+#timer.fire {
+  background: #e8590c;
+  color: #fff4e0;
+  box-shadow: 0 0 18px rgb(255 120 20 / 0.7);
+}
+
+#timer.fire.urgent {
+  background: #c2410c;
+}
+
+#hud.fire::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 120px rgb(255 90 10 / 0.18);
+  animation: siren 0.9s steps(1) infinite;
+}
+
+@keyframes siren {
+  0% {
+    box-shadow: inset 0 0 120px rgb(255 90 10 / 0.18), inset 70px 0 110px -70px rgb(255 20 40 / 0.4);
+  }
+  50% {
+    box-shadow: inset 0 0 120px rgb(255 90 10 / 0.18), inset -70px 0 110px -70px rgb(40 80 255 / 0.4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #hud.fire::after {
+    animation: none;
+  }
+}
+
+/* The last scene: what is said in the room, as a subtitle. */
+#caption {
+  position: absolute;
+  left: 50%;
+  bottom: 14vh;
+  transform: translateX(-50%);
+  width: min(92vw, 760px);
+  padding: 12px 20px;
+  border-radius: 14px;
+  background: rgb(0 0 0 / 0.72);
+  color: #fff7e6;
+  font: 700 clamp(1.1rem, 2.6vw, 1.7rem) / 1.3 system-ui, sans-serif;
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* Nothing left to steer: the controls step aside for the scene. */
+#hud.ending #timer,
+#hud.ending #stamina,
+#hud.ending #paws,
+#hud.ending #buffs,
+#hud.ending #snap-yarn,
+#hud.ending #cut,
+#hud.ending #toasts {
+  visibility: hidden;
+}

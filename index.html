@@ -2,12 +2,18 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>My Advent of AI Slop entry</title>
-    <meta name="description" content="Made for Advent of AI Slop, December 2026." />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Feline Havoc: climb the tree, smash the ornaments</title>
+    <meta
+      name="description"
+      content="You are the cat. Climb the Christmas tree paw by paw, knock down every ornament and take the star before the humans come home. A 3D physics game."
+    />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="My Advent of AI Slop entry" />
-    <meta property="og:description" content="Made for Advent of AI Slop, December 2026." />
+    <meta property="og:title" content="Feline Havoc: climb the tree, smash the ornaments" />
+    <meta
+      property="og:description"
+      content="You are the cat. Climb the Christmas tree paw by paw, knock down every ornament and take the star before the humans come home."
+    />
     <meta property="og:url" content="%VITE_SITE_URL%/" />
     <meta property="og:image" content="%VITE_SITE_URL%/preview.png" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -16,7 +22,94 @@
   </head>
   <body>
     <!-- day: the day of December this was made for, 1 to 24. name: the title of that day. -->
-    <advent-badge day="1" name="Living fishtank"></advent-badge>
+    <advent-badge day="9" name="Feline havoc"></advent-badge>
     <main id="app"></main>
+
+    <div id="hud" hidden>
+      <div id="score-box">
+        <div id="score">0</div>
+        <div id="orn"></div>
+        <div id="combo"></div>
+      </div>
+      <div id="timer"></div>
+      <div id="height" aria-hidden="true">
+        <div id="height-star">★</div>
+        <div id="height-yarn" hidden>🧶</div>
+        <div id="height-cat">🐈</div>
+      </div>
+      <div id="toasts" role="status"></div>
+      <div id="caption" role="status" hidden></div>
+      <div id="popups" aria-hidden="true"></div>
+      <div id="bottom">
+        <div id="buffs"></div>
+        <button id="cut" type="button" hidden>✂️ Cut the bauble <kbd>E</kbd></button>
+        <button id="snap-yarn" type="button" hidden>🧶 Snap the yarn <kbd>X</kbd></button>
+        <div id="stamina" title="Strength"><div id="stamina-fill"></div></div>
+      </div>
+      <button id="mute" type="button" aria-label="Sound on or off">🔊</button>
+    </div>
+
+    <div id="touch" aria-hidden="true">
+      <div id="stick"><div id="stick-knob"></div></div>
+      <div id="touch-right">
+        <button type="button" id="touch-pounce">Jump</button>
+      </div>
+    </div>
+
+    <section id="intro" class="overlay">
+      <div class="card">
+        <h1>Feline Havoc</h1>
+        <p class="lead">
+          You are the cat. The tree is the whole level. Smash the ornaments and take the star before the humans come
+          home.
+        </p>
+        <ul class="keys">
+          <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or the arrows: run. Up is towards the trunk</li>
+          <li>
+            <kbd>Space</kbd> jump: tap for a hop, hold for a high one, and press again in the air for a second jump
+          </li>
+        </ul>
+        <ul class="tips">
+          <li>
+            Boughs are solid. Jump up beside the edge of one and keep <kbd>Space</kbd> held: the cat
+            catches the edge and hauls itself on top.
+          </li>
+          <li>
+            Every wide landing has three ways up: <b class="green">left</b> is safe, <b class="red">right</b> has the
+            ornaments and the traps, and the <b class="brown">dry brown bough</b> straight above is a shortcut: two big leaps, and it snaps if you linger.
+          </li>
+          <li>Hauling yourself up costs strength (the bar). Standing gives it back.</li>
+          <li>Or do none of it: your bed is on the right. Lie still in it and go to sleep.</li>
+          <li>There is a glass of water on the side table. You know what to do with it. You should not.</li>
+          <li>
+            The tree stands in the corner, so of course every ornament is on the side people see. The dark boughs at the
+            back are bare, steep and slippery, and worse the further round you go.
+          </li>
+          <li>
+            Standing on a bough with something hanging from it? <kbd>E</kbd> cuts the string and it drops.
+          </li>
+          <li>Run or jump into an ornament to bat it off. It scores when it shatters. Chain them for a combo.</li>
+          <li>
+            <b class="brown">Dry boughs</b> snap, <b class="ice">icy ones</b> slip, <b class="red">blinking lights</b> zap,
+            and the big red baubles swing.
+          </li>
+          <li>
+            Falling? You still have the second jump, and any bough edge you pass. Garlands catch you, yarn ties a safety line (<kbd>X</kbd>
+            snaps it if it holds you back), wings open by themselves.
+          </li>
+        </ul>
+        <button id="start" type="button" disabled>Loading…</button>
+        <p id="intro-error" class="error"></p>
+      </div>
+    </section>
+
+    <section id="outro" class="overlay" hidden>
+      <div class="card">
+        <h1 id="outro-title"></h1>
+        <p id="outro-text" class="lead"></p>
+        <dl id="outro-stats"></dl>
+        <button id="again" type="button">Play again</button>
+      </div>
+    </section>
   </body>
 </html>
