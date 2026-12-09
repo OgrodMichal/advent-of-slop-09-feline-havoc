@@ -28,7 +28,7 @@ export function endingText(k: EndingKind): EndingText {
       text: 'The tree is on fire, the fire brigade is in the garden, and you are asleep in your bed. Not your problem.',
       lines: [
         [1.6, '“THE TREE IS ON FIRE!”'],
-        [4.0, '“…and the cat is just asleep?”'],
+        [4.0, '“…and Sisi is just asleep?”'],
         [6.2, 'Zzz. One ear turns. That is all.'],
       ],
     };
@@ -40,7 +40,7 @@ export function endingText(k: EndingKind): EndingText {
           text: 'You looked at the tree, thought better of it, and went to bed. Nobody will ever believe it.',
           lines: [
             [1.6, '“Oh! The tree is still standing.”'],
-            [4.0, '“Who is a good cat? You are. Yes you are.”'],
+            [4.0, '“Who is a good cat? Sisi is. Yes you are.”'],
             [6.2, 'Zzz. There is always tomorrow night.'],
           ],
         }
@@ -49,7 +49,7 @@ export function endingText(k: EndingKind): EndingText {
           text: 'A few ornaments short, one cat fast asleep. There is no proof of anything.',
           lines: [
             [1.6, '“Did we not have more baubles than that?”'],
-            [4.0, '“Well, it cannot have been the cat. Look at it.”'],
+            [4.0, '“Well, it cannot have been Sisi. Just look.”'],
             [6.2, 'Zzz. The perfect alibi.'],
           ],
         };
@@ -62,7 +62,7 @@ export function endingText(k: EndingKind): EndingText {
       lines: [
         [1.6, '“There is… nothing left. Nothing.”'],
         [4.0, '“It got every single one. And then it set fire to it.”'],
-        [6.2, 'The cat has never seen this tree before in its life.'],
+        [6.2, 'Sisi has never seen this tree before, not in any of nine lives.'],
       ],
     };
   }
@@ -72,7 +72,7 @@ export function endingText(k: EndingKind): EndingText {
       text: 'The star is down, the tree is charcoal, the fire brigade is in the garden and you smell of smoke. Worth it.',
       lines: [
         [1.6, '“We were gone for TWO HOURS.”'],
-        [4.0, '“Is that… the cat? Why is it black?”'],
+        [4.0, '“Is that… Sisi? Why is Sisi black?”'],
         [6.2, '“Next year we are getting a plastic one.”'],
       ],
     };
@@ -84,7 +84,7 @@ export function endingText(k: EndingKind): EndingText {
       lines: [
         [1.6, '“…where is the star?”'],
         [4.0, '“And were there not more baubles than that?”'],
-        [6.2, 'The cat has never seen this tree before in its life.'],
+        [6.2, 'Sisi has never seen this tree before, not in any of nine lives.'],
       ],
     };
   }
@@ -94,7 +94,7 @@ export function endingText(k: EndingKind): EndingText {
       text: 'The key turns in the lock, the hose comes in through the window, and you are still up the burning tree.',
       lines: [
         [1.6, '“WHAT. DID. YOU. DO.”'],
-        [4.0, '“Get the cat! No, get the hose! No, the cat!”'],
+        [4.0, '“Get Sisi! No, get the hose! No, Sisi!”'],
         [6.2, 'You let go. It seems the moment.'],
       ],
     };

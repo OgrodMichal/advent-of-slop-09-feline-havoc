@@ -844,7 +844,8 @@ export class Level {
     }
 
     // Two jack-in-the-box springs outside the lowest boughs.
-    for (const a of [Math.PI / 2 + 1.0, Math.PI / 2 - 1.0]) {
+    // Further round to the front than the side table and the bed, which stand where they used to be.
+    for (const a of [Math.PI / 2 + 0.62, Math.PI / 2 - 0.62]) {
       const pos = new THREE.Vector3(Math.cos(a) * 7.9, 0, Math.sin(a) * 7.9);
       this.fixedCollider(RAPIER.ColliderDesc.cuboid(0.45, 0.25, 0.45).setFriction(0.9), { x: pos.x, y: 0.25, z: pos.z }, {
         kind: 'gift',

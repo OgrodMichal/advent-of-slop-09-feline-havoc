@@ -5,7 +5,7 @@ off the tree as you can before the humans come home.*
 
 Play it: https://ogrodmichal.github.io/advent-of-slop-09-feline-havoc/
 
-A 3D physics game. The whole level is one Christmas tree, and the cat is a platformer cat: it runs, jumps, jumps once
+A 3D physics game. The whole level is one Christmas tree, and the cat, Sisi, a calico, is a platformer cat: it runs, jumps, jumps once
 more in the air, and when a jump brings it up beside the edge of a bough it catches the edge and hauls itself on top. The boughs are solid. The star on top ends the game; the clock ends it sooner.
 
 ## Controls

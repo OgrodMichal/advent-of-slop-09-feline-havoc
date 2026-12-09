@@ -55,7 +55,6 @@ const GHOST = (0x0002 << 16) | (0xffff & ~BOUGH_BIT & ~ORNAMENT_BIT);
 export const PAW_COLORS = [0xff5d8f, 0x4cc9f0, 0xffd23f, 0x9ef01a];
 const UP = new THREE.Vector3(0, 1, 0);
 const FUR = 0xe8893a;
-const FUR_DARK = 0xb5601f;
 
 export class Cat {
   readonly body: RAPIER.RigidBody;
@@ -137,24 +136,31 @@ export class Cat {
     this.head.setCollisionGroups(SOLID);
 
     // The looks.
-    this.bodyMat = new THREE.MeshStandardMaterial({ color: FUR, roughness: 0.8 });
-    const dark = new THREE.MeshStandardMaterial({ color: FUR_DARK, roughness: 0.8 });
-    const white = new THREE.MeshStandardMaterial({ color: 0xfff4e0, roughness: 0.8 });
-    for (const m of [this.bodyMat, dark, white]) this.fur.push({ mat: m, clean: m.color.clone() });
+    this.bodyMat = new THREE.MeshStandardMaterial({ color: 0xfff4e0, roughness: 0.85, flatShading: true });
+    const dark = new THREE.MeshStandardMaterial({ color: FUR, roughness: 0.85, flatShading: true });
+    const black = new THREE.MeshStandardMaterial({ color: 0x2b2523, roughness: 0.85, flatShading: true });
+    const white = new THREE.MeshStandardMaterial({ color: 0xfff4e0, roughness: 0.85, flatShading: true });
+    for (const m of [this.bodyMat, dark, black, white]) this.fur.push({ mat: m, clean: m.color.clone() });
     // Everything of the trunk goes in one group that is squashed flat.
     const flat = this.flat;
     flat.scale.set(1, 0.8, 1.05);
     this.group.add(flat);
-    const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.23, 0.42, 6, 14), this.bodyMat);
+    const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.23, 0.42, 1, 6), this.bodyMat);
     torso.rotation.z = Math.PI / 2;
     flat.add(torso);
-    for (const x of [-0.22, -0.04, 0.14]) {
-      const stripe = new THREE.Mesh(new THREE.CylinderGeometry(0.236, 0.236, 0.06, 14, 1, true, Math.PI / 2 - 1.2, 2.4), dark);
-      stripe.rotation.z = Math.PI / 2;
-      stripe.position.x = x;
-      flat.add(stripe);
-    }
-    const belly = new THREE.Mesh(new THREE.SphereGeometry(0.2, 12, 8), white);
+    // A calico: white underneath, with orange and black patches thrown over the back.
+    const patch = (parent: THREE.Object3D, mat: THREE.Material, r: number, x: number, y: number, z: number, sx = 1.25, sy = 0.7, sz = 1): void => {
+      const m = new THREE.Mesh(new THREE.IcosahedronGeometry(r, 0), mat);
+      m.position.set(x, y, z);
+      m.scale.set(sx, sy, sz);
+      parent.add(m);
+    };
+    patch(flat, dark, 0.17, 0.2, 0.11, 0.09);
+    patch(flat, black, 0.16, -0.02, 0.12, -0.1);
+    patch(flat, dark, 0.15, -0.26, 0.11, -0.06, 1.2, 0.75, 1.1);
+    patch(flat, black, 0.13, -0.3, 0.07, 0.13, 1.1, 0.8, 0.9);
+    patch(flat, black, 0.1, 0.3, 0.04, -0.17, 1.2, 0.9, 0.7);
+    const belly = new THREE.Mesh(new THREE.IcosahedronGeometry(0.2, 0), white);
     belly.scale.set(1.5, 0.6, 0.8);
     belly.position.set(0.05, -0.13, 0);
     flat.add(belly);
@@ -163,40 +169,42 @@ export class Cat {
     headGroup.position.set(0.08, -0.04, 0);
     headGroup.scale.setScalar(0.82);
     this.group.add(headGroup);
-    const head = new THREE.Mesh(new THREE.SphereGeometry(0.21, 16, 12), this.bodyMat);
+    const head = new THREE.Mesh(new THREE.IcosahedronGeometry(0.22, 1), this.bodyMat);
     head.position.set(0.47, 0.1, 0);
     headGroup.add(head);
-    const muzzle = new THREE.Mesh(new THREE.SphereGeometry(0.1, 10, 8), white);
+    patch(headGroup, dark, 0.13, 0.44, 0.2, 0.1, 1, 0.8, 1);
+    patch(headGroup, black, 0.12, 0.43, 0.21, -0.11, 1, 0.8, 1);
+    const muzzle = new THREE.Mesh(new THREE.IcosahedronGeometry(0.1, 0), white);
     muzzle.position.set(0.62, 0.04, 0);
     muzzle.scale.set(0.8, 0.7, 1.2);
     headGroup.add(muzzle);
     const nose = new THREE.Mesh(
-      new THREE.SphereGeometry(0.03, 6, 5),
-      new THREE.MeshStandardMaterial({ color: 0xff8fa3 }),
+      new THREE.TetrahedronGeometry(0.04),
+      new THREE.MeshStandardMaterial({ color: 0xff8fa3, flatShading: true }),
     );
     nose.position.set(0.7, 0.07, 0);
     headGroup.add(nose);
-    const eyeMat = new THREE.MeshStandardMaterial({ color: 0x9be564, emissive: 0x3a6b10, roughness: 0.2 });
+    const eyeMat = new THREE.MeshStandardMaterial({ color: 0x9be564, emissive: 0x3a6b10, roughness: 0.4, flatShading: true });
     const pupilMat = new THREE.MeshBasicMaterial({ color: 0x111111 });
     for (const z of [-0.09, 0.09]) {
-      const eye = new THREE.Mesh(new THREE.SphereGeometry(0.05, 8, 6), eyeMat);
+      const eye = new THREE.Mesh(new THREE.OctahedronGeometry(0.055), eyeMat);
       eye.position.set(0.63, 0.16, z);
-      const pupil = new THREE.Mesh(new THREE.SphereGeometry(0.028, 6, 5), pupilMat);
+      const pupil = new THREE.Mesh(new THREE.OctahedronGeometry(0.03), pupilMat);
       pupil.position.set(0.035, 0, 0);
       pupil.scale.set(0.6, 1.2, 0.5);
       eye.add(pupil);
-      const ear = new THREE.Mesh(new THREE.ConeGeometry(0.085, 0.17, 4), dark);
+      const ear = new THREE.Mesh(new THREE.ConeGeometry(0.085, 0.17, 4), z > 0 ? dark : black);
       ear.position.set(0.45, 0.31, z * 1.4);
       ear.rotation.x = z > 0 ? 0.25 : -0.25;
       headGroup.add(eye, ear);
     }
     for (let i = 0; i < 7; i++) {
-      const seg = new THREE.Mesh(new THREE.SphereGeometry(0.075 - i * 0.005, 8, 6), i % 2 === 0 ? this.bodyMat : dark);
+      const seg = new THREE.Mesh(new THREE.BoxGeometry(0.12 - i * 0.008, 0.12 - i * 0.008, 0.12 - i * 0.008), i < 3 ? dark : i < 6 ? black : this.bodyMat);
       this.tail.push(seg);
       this.group.add(seg);
     }
     this.wings = new THREE.Group();
-    const wingMat = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0x8899bb, side: THREE.DoubleSide });
+    const wingMat = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0x8899bb, side: THREE.DoubleSide, flatShading: true });
     for (const s of [-1, 1]) {
       const wing = new THREE.Mesh(new THREE.ConeGeometry(0.28, 0.9, 5), wingMat);
       wing.scale.set(1, 1, 0.15);
@@ -211,8 +219,8 @@ export class Cat {
     });
     scene.add(this.group);
 
-    const legGeom = new THREE.CylinderGeometry(0.06, 0.05, 1, 7);
-    const tipGeom = new THREE.SphereGeometry(0.065, 10, 8);
+    const legGeom = new THREE.CylinderGeometry(0.06, 0.05, 1, 5);
+    const tipGeom = new THREE.BoxGeometry(0.13, 0.1, 0.13);
     for (const [i, [x, z]] of (
       [
         [0.36, -0.27],
@@ -225,7 +233,7 @@ export class Cat {
       const tip = new THREE.Mesh(
         tipGeom,
         // Plain white socks.
-        new THREE.MeshStandardMaterial({ color: 0xfff4e6, roughness: 0.8 }),
+        new THREE.MeshStandardMaterial({ color: 0xfff4e6, roughness: 0.85, flatShading: true }),
       );
       leg.castShadow = tip.castShadow = true;
       scene.add(leg, tip);
